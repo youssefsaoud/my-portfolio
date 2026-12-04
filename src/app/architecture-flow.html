@@ -1,0 +1,67 @@
+<section class="flow-demo" aria-label="Orqestra request trace">
+  <div class="flow-controls">
+    @if (!reduced()) {
+      <button class="btn primary" (click)="play()" [disabled]="running()">
+        {{ phase() === 'idle' ? 'Trace a request' : 'Replay' }}
+      </button>
+      @if (running()) {
+        <button class="flow-text-button" (click)="pause()">Pause</button>
+      }
+      @if (paused()) {
+        <button class="flow-text-button" (click)="resume()">Resume</button>
+      }
+    }
+    <span class="flow-meta">{{
+      reduced()
+        ? 'Reduced motion: static explanation below'
+        : phase() === 'response'
+          ? 'Returning a response'
+          : running()
+            ? 'Following a request'
+            : 'An illustrative request, not a live API call'
+    }}</span>
+  </div>
+  <ol
+    class="request-flow"
+    [class.returning]="phase() === 'response'"
+    aria-label="Orqestra request flow"
+  >
+    @for (stage of stages; track stage.name; let i = $index) {
+      <li [class.stage-active]="step() === i" [attr.aria-current]="step() === i ? 'step' : null">
+        <div class="stage-node">
+          <img [src]="'/assets/icons/' + stage.logo + '.svg'" alt="" width="28" height="28" />
+          <h3>{{ stage.name }}</h3>
+          <p>{{ stage.detail }}</p>
+        </div>
+        @if (i < stages.length - 1) {
+          <div
+            class="stage-connector"
+            [class.signal-forward]="phase() === 'request' && step() === i"
+            [class.signal-back]="phase() === 'response' && step() === i + 1"
+            aria-hidden="true"
+          >
+            <span></span>
+          </div>
+        }
+      </li>
+    }
+  </ol>
+  <div class="stage-explanation" role="status" aria-live="polite" aria-atomic="true">
+    <span class="explanation-label">{{
+      phase() === 'response'
+        ? 'Response'
+        : step() >= 0
+          ? stages[step()].name
+          : 'Request and response'
+    }}</span>
+    <p>{{ explanation() }}</p>
+  </div>
+  <ol class="static-explanation" aria-label="What each layer does">
+    @for (stage of stages; track stage.name) {
+      <li>
+        <h4>{{ stage.name }}</h4>
+        <p>{{ stage.description }}</p>
+      </li>
+    }
+  </ol>
+</section>

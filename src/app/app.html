@@ -1,0 +1,511 @@
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header" [class.menu-open]="menu()" (keydown)="onKey($event)">
+    <div class="wrap nav-row">
+      <a class="identity" routerLink="/" fragment="main"
+        ><span class="monogram" aria-hidden="true">ys<span>.</span></span
+        ><span>Youssef Saoud</span></a
+      >
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-controls="navigation"
+        [attr.aria-expanded]="menu()"
+        (click)="toggleMenu()"
+      >
+        {{ menu() ? 'Close' : 'Menu' }} <span aria-hidden="true">{{ menu() ? '×' : '+' }}</span>
+      </button>
+      <nav id="navigation" aria-label="Main navigation" [class.open]="menu()">
+        <a routerLink="/" fragment="work" (click)="closeMenu()">Work</a
+        ><a routerLink="/" fragment="experience" (click)="closeMenu()">Experience</a
+        ><a routerLink="/" fragment="about" (click)="closeMenu()">About</a
+        ><a routerLink="/" fragment="writing" (click)="closeMenu()">Writing</a>
+        <a class="btn primary nav-email" [href]="'mailto:' + email" (click)="closeMenu()">Email me</a>
+        <div class="nav-tools">
+          <a class="icon-btn" href="https://github.com/youssefsaoud" target="_blank" rel="noopener noreferrer" aria-label="GitHub" (click)="closeMenu()"
+            ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons/interface.svg#github" /></svg></a
+          ><a class="icon-btn" href="https://www.linkedin.com/in/youssefsaoud/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" (click)="closeMenu()"
+            ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons/interface.svg#linkedin" /></svg></a
+          ><button
+            class="theme-toggle"
+            [attr.aria-label]="light() ? 'Switch to dark mode' : 'Switch to light mode'"
+            (click)="toggleTheme()"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5" />
+              <path d="M12 4a8 8 0 0 1 0 16V4Z" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" [class.behind-menu]="menu()" [attr.inert]="menu() ? '' : null">
+    <router-outlet />
+@if (home()) {
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap-text hero-copy">
+        <p class="eyebrow">Java Full Stack Developer&nbsp;· Spring Boot, Angular</p>
+        <h1 id="hero-heading">
+          <span class="headline-line">Backends that <span class="accent-text">stay correct</span>&ngsp;</span>
+          <span class="headline-line">when things don’t go as planned.</span>
+        </h1>
+        <p class="hero-description">
+          I build REST APIs and business applications with a focus on authorization and data
+          integrity. Currently at ainubes, a German SaaS company, working remotely.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary hero-email" data-sticky-anchor [href]="'mailto:' + email">Email me</a
+          ><a class="more" href="/assets/youssef-saoud-cv.pdf" download>Download CV</a
+          ><a class="more" href="https://github.com/youssefsaoud" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="quick-facts">
+          <span>Java 21&nbsp;· Spring Boot&nbsp;· Angular&nbsp;· PostgreSQL&nbsp;· MongoDB</span>
+          <span>Based in Tangier, Morocco (GMT+1) · Remote · English · French · Arabic</span>
+        </p>
+      </div>
+    </section>
+
+    <section id="work" class="work section" aria-labelledby="work-heading">
+      <div class="wrap" revealGroup=".section-head, .tile">
+        <div class="section-head">
+          <p class="section-label">Selected work</p>
+          <h2 id="work-heading">Three projects, three kinds of correctness</h2>
+        </div>
+        <div class="tiles">
+          <article class="tile" id="orqestra">
+            <div class="tile-copy">
+              <p class="project-meta"><span class="project-number">01</span> Full-stack business application</p>
+              <h3>Orqestra<span class="accent-text">.</span></h3>
+              <dl class="work-facts">
+                <div>
+                  <dt>The problem</dt>
+                  <dd>A B2B team has to coordinate client projects, vendor outreach and quotations in one place.</dd>
+                </div>
+                <div>
+                  <dt>Key decision</dt>
+                  <dd>Roles and ownership are enforced in backend services and Spring Security, so the UI is never the only gate.</dd>
+                </div>
+                <div>
+                  <dt>What it shows</dt>
+                  <dd>Authorization and multi-step business workflows.</dd>
+                </div>
+              </dl>
+              <ul class="stack-chips" aria-label="Stack">
+                <li>Java 21</li><li>Spring Boot</li><li>Spring Security</li><li>Angular</li><li>PostgreSQL</li>
+              </ul>
+              <div class="project-actions">
+                <a class="more" routerLink="/work/orqestra">Read case study<span class="sr-only">: Orqestra</span></a
+                ><a class="more" href="https://orqestra-showcase.pages.dev" target="_blank" rel="noopener noreferrer">Live demo, read-only</a
+                ><a class="more" href="https://github.com/youssefsaoud/orqestra" target="_blank" rel="noopener noreferrer">Source code</a>
+              </div>
+            </div>
+            <figure class="tile-visual">
+              <div class="shot diagram-shot">
+                <picture>
+                  <source type="image/webp" srcset="/assets/orqestra-request-diagram-900.webp 900w, /assets/orqestra-request-diagram-1800.webp 1800w, /assets/orqestra-request-diagram-2760.webp 2760w" sizes="(max-width: 768px) calc(100vw - 88px), (max-width: 1100px) calc(100vw - 192px), 572px" />
+                  <img
+                    src="/assets/orqestra-request-diagram-900.png"
+                    srcset="/assets/orqestra-request-diagram-900.png 900w, /assets/orqestra-request-diagram-1800.png 1800w, /assets/orqestra-request-diagram-2760.png 2760w"
+                    sizes="(max-width: 768px) calc(100vw - 88px), (max-width: 1100px) calc(100vw - 192px), 572px"
+                    alt="Request flow: the Angular client calls Spring Security with a JWT filter, then a service checks role and ownership. Denied requests get 403 Forbidden; allowed ones reach PostgreSQL and return 200 OK."
+                    width="600"
+                    height="345"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+            </figure>
+          </article>
+
+          <article class="tile tile-flip" id="ecommerce">
+            <div class="tile-copy">
+              <p class="project-meta"><span class="project-number">02</span> Transactional backend</p>
+              <h3>E-Commerce checkout</h3>
+              <dl class="work-facts">
+                <div>
+                  <dt>The problem</dt>
+                  <dd>Two buyers racing for the last unit in stock must never both check out.</dd>
+                </div>
+                <div>
+                  <dt>Key decision</dt>
+                  <dd>Lock the cart and product rows (pessimistic write, fixed order), then deduct stock and create the order in one transaction.</dd>
+                </div>
+                <div>
+                  <dt>What it shows</dt>
+                  <dd>Transactions and concurrency under load.</dd>
+                </div>
+              </dl>
+              <ul class="stack-chips" aria-label="Stack">
+                <li>Java 21</li><li>Spring Boot</li><li>PostgreSQL</li><li>Flyway</li><li>JUnit</li><li>Testcontainers</li>
+              </ul>
+              <div class="project-actions">
+                <a class="more" routerLink="/work/ecommerce-checkout">Read case study<span class="sr-only">: E-Commerce Checkout</span></a
+                ><a class="more" href="https://github.com/youssefsaoud/ecommerce-rest-api" target="_blank" rel="noopener noreferrer">Source code</a>
+              </div>
+            </div>
+            <figure class="tile-visual">
+              <div class="shot diagram-shot">
+                <picture>
+                  <source type="image/webp" srcset="/assets/ecommerce-checkout-diagram-900.webp 900w, /assets/ecommerce-checkout-diagram-1800.webp 1800w, /assets/ecommerce-checkout-diagram-2760.webp 2760w" sizes="(max-width: 768px) calc(100vw - 88px), (max-width: 1100px) calc(100vw - 192px), 572px" />
+                  <img
+                    src="/assets/ecommerce-checkout-diagram-900.png"
+                    srcset="/assets/ecommerce-checkout-diagram-900.png 900w, /assets/ecommerce-checkout-diagram-1800.png 1800w, /assets/ecommerce-checkout-diagram-2760.png 2760w"
+                    sizes="(max-width: 768px) calc(100vw - 88px), (max-width: 1100px) calc(100vw - 192px), 572px"
+                    alt="Checkout flow: two buyers reach checkout, which locks the cart, then locks products in ID order in PostgreSQL. One buyer gets Order created, the other Out of stock."
+                    width="600"
+                    height="345"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+            </figure>
+          </article>
+
+          <article class="tile" id="dev-job-radar">
+            <div class="tile-copy">
+              <p class="project-meta"><span class="project-number">03</span> Developer automation</p>
+              <h3>Dev Job Radar</h3>
+              <dl class="work-facts">
+                <div>
+                  <dt>The problem</dt>
+                  <dd>The same job posted on several boards shows up twice and buries the relevant ones.</dd>
+                </div>
+                <div>
+                  <dt>Key decision</dt>
+                  <dd>Normalize listings into one model, dedupe by source ID and content, score relevance with clear rules.</dd>
+                </div>
+                <div>
+                  <dt>What it shows</dt>
+                  <dd>Data pipelines and automation.</dd>
+                </div>
+              </dl>
+              <ul class="stack-chips" aria-label="Stack">
+                <li>Python</li><li>SQLite</li><li>HTTPX</li><li>BeautifulSoup</li><li>pytest</li>
+              </ul>
+              <div class="project-actions">
+                <a class="more" routerLink="/work/dev-job-radar">Read case study<span class="sr-only">: Dev Job Radar</span></a
+                ><a class="more" href="https://github.com/youssefsaoud/dev-job-radar" target="_blank" rel="noopener noreferrer">Source code</a>
+              </div>
+            </div>
+            <figure class="tile-visual">
+              <div class="shot diagram-shot">
+                <picture>
+                  <source type="image/webp" srcset="/assets/dev-job-radar-diagram-900.webp 900w, /assets/dev-job-radar-diagram-1800.webp 1800w, /assets/dev-job-radar-diagram-2760.webp 2760w" sizes="(max-width: 768px) calc(100vw - 88px), (max-width: 1100px) calc(100vw - 192px), 572px" />
+                  <img
+                    src="/assets/dev-job-radar-diagram-900.png"
+                    srcset="/assets/dev-job-radar-diagram-900.png 900w, /assets/dev-job-radar-diagram-1800.png 1800w, /assets/dev-job-radar-diagram-2760.png 2760w"
+                    sizes="(max-width: 768px) calc(100vw - 88px), (max-width: 1100px) calc(100vw - 192px), 572px"
+                    alt="Scrape run: LinkedIn and Indeed listings are normalized, deduplicated by source ID and a seen set, scored, stored in SQLite, with an optional Telegram alert."
+                    width="600"
+                    height="345"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="live" class="live section" aria-labelledby="live-heading">
+      <div class="wrap" revealGroup=".section-head, .live-actions">
+        <div class="section-head">
+          <p class="section-label">Live project</p>
+          <h2 id="live-heading">Orqestra is live. Click around.</h2>
+          <p class="live-intro">
+            A read-only demo of the full Spring Boot and Angular workspace: dashboard, projects, vendors
+            and quotations.
+          </p>
+        </div>
+        <a
+          class="app-window live-window"
+          href="https://orqestra-showcase.pages.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="orqestra / dashboard: open the Orqestra live demo in a new tab"
+        >
+          <span class="window-bar" aria-hidden="true">
+            <span class="window-dots"><i></i><i></i><i></i></span><span>orqestra / dashboard</span>
+          </span>
+          <img
+            src="/assets/orqestra-dashboard-940.webp"
+            srcset="/assets/orqestra-dashboard-940.webp 940w, /assets/orqestra-dashboard-1886.webp 1886w"
+            sizes="(max-width: 768px) calc(100vw - 40px), min(1000px, calc(100vw - 96px))"
+            alt=""
+            width="1886"
+            height="918"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <div class="live-actions">
+          <a class="btn primary" href="https://orqestra-showcase.pages.dev" target="_blank" rel="noopener noreferrer">Open live demo</a
+          ><a class="more" href="https://github.com/youssefsaoud/orqestra" target="_blank" rel="noopener noreferrer"
+            >View source on GitHub</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="ship section surface" aria-labelledby="ship-heading">
+      <div class="wrap-text" revealGroup>
+        <div class="section-head">
+          <p class="section-label">Current role</p>
+          <h2 id="ship-heading">What I ship at ainubes</h2>
+        </div>
+        <ul class="features features-2">
+          <li>
+            <app-icon class="feature-icon" name="database" />
+            <h3>Spring Boot APIs</h3>
+            <p>Backend features on a multi-service platform: Spring Boot APIs with MongoDB and PostgreSQL.</p>
+          </li>
+          <li>
+            <app-icon class="feature-icon" name="layers" />
+            <h3>End to end</h3>
+            <p>Features end to end, from the API to the Angular apps.</p>
+          </li>
+          <li>
+            <app-icon class="feature-icon" name="network" />
+            <h3>Integrations</h3>
+            <p>Integrations with external systems and imported data.</p>
+          </li>
+          <li>
+            <app-icon class="feature-icon" name="git-merge" />
+            <h3>Reviewed releases</h3>
+            <p>Merge requests with code review, CI pipelines and QA before release.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="about" class="why section" aria-labelledby="why-heading">
+      <div class="wrap-text" revealGroup>
+        <div class="section-head">
+          <div class="experience-portrait"><img src="/assets/youssef-saoud.webp" alt="Youssef Saoud" width="705" height="630" loading="lazy" /></div>
+          <p class="section-label">About</p>
+          <h2 id="why-heading">Why work with me</h2>
+        </div>
+        <div class="features features-3">
+          <div class="why-block">
+            <app-icon class="feature-icon" name="shield-check" />
+            <h3>Backend depth</h3>
+            <p>Transactions, authorization and data integrity are where I spend my attention.</p>
+          </div>
+          <div class="why-block">
+            <app-icon class="feature-icon" name="briefcase" />
+            <h3>I understand the business side</h3>
+            <p>
+              Before engineering I spent a year and a half in B2B business development, so I know
+              why a feature matters to the people paying for it.
+            </p>
+          </div>
+          <div class="why-block">
+            <app-icon class="feature-icon" name="message-square" />
+            <h3>Clear communication</h3>
+            <p>I work in English, French and Arabic, with technical and non-technical people.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="career section surface" aria-labelledby="experience-heading">
+      <div class="wrap-text" revealGroup>
+        <div class="section-head">
+          <p class="section-label">Experience and education</p>
+          <h2 id="experience-heading">Where I’ve worked</h2>
+        </div>
+        <div class="timeline">
+          <article class="timeline-entry">
+            <p class="timeline-date">Nov 2026 – Present · Remote (Bremen, Germany)</p>
+            <h3>Java / Spring Boot Developer</h3>
+            <p class="institution"><span class="logo-tile"><img src="/assets/logos/ainubes.svg" alt="ainubes Data Solutions GmbH logo" width="28" height="28" loading="lazy" decoding="async" /></span>ainubes Data Solutions GmbH</p>
+            <p class="entry-context">
+              Abronubes, a multi-tenant platform for property management, consumption and billing.
+            </p>
+            <ul>
+              <li>
+                Build backend features in Spring Boot on MongoDB and PostgreSQL, following the
+                service-layer design of a large production codebase.
+              </li>
+              <li>
+                Handle data imported from an ERP system: file storage in MongoDB GridFS, data
+                preserved across re-imports, and safe backfills for existing records.
+              </li>
+              <li>
+                Secure REST endpoints with tenant-level authorization, and deliver features end to
+                end, from the API to the Angular apps.
+              </li>
+              <li>
+                Work across a multi-service system: ERP synchronization, external data connectors,
+                and separate management and tenant apps.
+              </li>
+              <li>
+                Ship through GitLab merge requests with code review and CI pipelines, and run QA in
+                the team’s Scrum workflow before release.
+              </li>
+            </ul>
+            <p class="learned">
+              <span>What I learned</span> Extending a large production codebase by following its
+              existing pipelines instead of adding new paths, handling already-imported data
+              safely, and putting authorization at the endpoint.
+            </p>
+            <p class="stack-line">
+              Java 21 · Spring Boot · Angular · MongoDB · PostgreSQL · Maven · GitLab · Docker
+            </p>
+          </article>
+          <article class="timeline-entry">
+            <p class="timeline-date">Aug 2023 – Apr 2024 · Tangier, Morocco</p>
+            <h3>Full Stack Java Developer</h3>
+            <p class="institution"><span class="logo-tile"><img src="/assets/logos/sanford-federal.png" alt="Sanford Federal logo" width="28" height="28" loading="lazy" decoding="async" /></span>Sanford Federal</p>
+            <ul>
+              <li>Developed and maintained REST endpoints for an internal Java / Spring Boot and Angular CRM.</li>
+              <li>Worked on authentication, permissions, and backend bug fixes.</li>
+              <li>Collaborated through Git, pull requests, and team code review.</li>
+            </ul>
+          </article>
+          <article class="timeline-entry">
+            <p class="timeline-date">Oct 2024 – Mar 2026</p>
+            <h3>Business Development Representative</h3>
+            <p class="institution"><span class="logo-tile"><img src="/assets/logos/leyton.png" alt="Leyton logo" width="28" height="28" loading="lazy" decoding="async" /></span>Leyton</p>
+            <p class="entry-note">Taught me to understand clients before building for them.</p>
+          </article>
+          <article class="timeline-entry">
+            <p class="timeline-date">May 2021</p>
+            <h3>IT Support Specialist (Internship)</h3>
+            <p class="institution"><span class="logo-tile"><img src="/assets/logos/lear.svg" alt="Lear Corporation logo" width="28" height="28" loading="lazy" decoding="async" /></span>Lear Corporation, Tangier</p>
+          </article>
+        </div>
+        <h3 class="timeline-title">Education</h3>
+        <div class="timeline academic">
+          <article class="timeline-entry">
+            <p class="timeline-date">2025–2026</p>
+            <h3>Bachelor’s Degree in Computer Engineering</h3>
+            <p class="institution"><span class="logo-tile"><img src="/assets/logos/supmti.png" alt="SupMTI logo" width="28" height="28" loading="lazy" decoding="async" /></span>SupMTI, Rabat</p>
+            <p class="entry-note">
+              Graduated with distinction (Mention Bien, 15.98 / 20)
+            </p>
+          </article>
+          <article class="timeline-entry">
+            <p class="timeline-date">2021–2023</p>
+            <h3>BTS (Brevet de Technicien Supérieur) in Information Systems Development</h3>
+            <p class="institution"><span class="logo-tile"><img src="/assets/logos/bts.png" alt="BTS (Brevet de Technicien Supérieur) logo" width="28" height="28" loading="lazy" decoding="async" /></span>Al Hoceima, Morocco</p>
+          </article>
+          <article class="timeline-entry">
+            <p class="timeline-date">2019–2021</p>
+            <h3>Vocational Diploma in Computer and Network Maintenance</h3>
+            <p class="institution"><span class="logo-tile"><img src="/assets/logos/ofppt.jpg" alt="OFPPT / ISTA NTIC logo" width="28" height="28" loading="lazy" decoding="async" /></span>OFPPT / ISTA NTIC, Tangier</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills section" aria-labelledby="skills-heading">
+      <div class="wrap-text" revealGroup>
+        <h2 id="skills-heading" class="sr-only">Skills</h2>
+        <dl class="skill-lines">
+          <div>
+            <dt>Primary</dt>
+            <dd>{{ primarySkills.join(' · ') }}</dd>
+          </div>
+          <div>
+            <dt>Also used</dt>
+            <dd>{{ alsoUsedSkills.join(' · ') }}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="writing" class="writing section surface" aria-labelledby="writing-heading">
+      <div class="wrap-text" revealGroup>
+        <div class="section-head">
+          <p class="section-label">Technical writing</p>
+          <h2 id="writing-heading">Notes from the backend</h2>
+        </div>
+        <div class="writing-list">
+          <article class="writing-row">
+            <div>
+              <p class="meta">GitHub · Spring Boot / PostgreSQL</p>
+              <h3>Building Reliable Employee Invitations with Spring Boot</h3>
+              <p>Token lifecycles, transaction boundaries, and recovery when email delivery fails.</p>
+            </div>
+            <a class="more" href="https://github.com/youssefsaoud/orqestra/blob/main/docs/articles/reliable-employee-invitations.md" target="_blank" rel="noopener noreferrer"
+              aria-label="Read: Building Reliable Employee Invitations with Spring Boot">Read</a>
+          </article>
+          <article class="writing-row">
+            <div>
+              <p class="meta">LinkedIn · Concurrency / PostgreSQL</p>
+              <h3>Preventing Overbooking When 10,000 People Want 100 Seats</h3>
+              <p>One atomic conditional UPDATE in PostgreSQL, plus idempotency keys, keeps 100 seats from being sold 101 times.</p>
+            </div>
+            <a class="more" href="https://www.linkedin.com/pulse/youssef-saoud-preventing-overbooking-when-10000-people-youssef-saoud-czwye/" target="_blank" rel="noopener noreferrer"
+              aria-label="Read: Preventing Overbooking When 10,000 People Want 100 Seats">Read</a>
+          </article>
+          <article class="writing-row">
+            <div>
+              <p class="meta">Medium · Backend architecture</p>
+              <h3>Backend Engineering Decisions Behind Orqestra</h3>
+              <p>Authorization, financial totals, and the boundaries behind a business application.</p>
+            </div>
+            <a class="more" href="https://medium.com/@youssefsaoud/youssef-saoud-backend-engineering-decisions-behind-orqestra-29d1f9023240" target="_blank" rel="noopener noreferrer"
+              aria-label="Read: Backend Engineering Decisions Behind Orqestra">Read</a>
+          </article>
+        </div>
+        <details class="publication-archive" id="all-articles">
+          <summary>View all articles</summary>
+          <div class="archive-content">
+            @for (p of otherPublications; track p.url) {
+              <article class="archive-row">
+                <p class="meta">{{ p.source }} · {{ p.category }}</p>
+                <h3>
+                  <a [href]="p.url" target="_blank" rel="noopener noreferrer">{{ p.title }} <app-icon name="arrow-up-right" /></a>
+                </h3>
+              </article>
+            }
+            <p class="archive-profiles">
+              Also on
+              <a href="https://medium.com/@youssefsaoud" target="_blank" rel="noopener noreferrer">Medium</a>
+              and
+              <a href="https://dev.to/youssefsaoud" target="_blank" rel="noopener noreferrer">DEV</a>
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact" class="final-cta section" aria-labelledby="contact-heading">
+      <div class="wrap-text cta" revealGroup>
+        <h2 id="contact-heading">Hiring a Java / Spring Boot developer? Let’s talk.</h2>
+        <p>Email me and I’ll get back to you within a day. Happy to set up a call.</p>
+        <a class="btn primary" [href]="'mailto:' + email">Email me</a>
+        <div class="cta-links">
+          <a class="more" href="https://www.linkedin.com/in/youssefsaoud/" target="_blank" rel="noopener noreferrer">LinkedIn</a
+          ><a class="more" href="https://github.com/youssefsaoud" target="_blank" rel="noopener noreferrer">GitHub</a
+          ><a class="more" href="/assets/youssef-saoud-cv.pdf" download>Download CV</a>
+        </div>
+        <div class="contact-email-row">
+          <a class="contact-email" id="email-link" [href]="'mailto:' + email">{{ email }}</a
+          ><button class="copy-email" (click)="copyEmail()">
+            <app-icon name="copy" /> {{ copied() ? 'Copied' : 'Copy' }}
+          </button>
+        </div>
+        <span role="status" class="sr-only">{{
+          copied() ? 'Email address copied to clipboard' : ''
+        }}</span>
+      </div>
+    </section>
+}
+  </main>
+  <footer class="footer" [class.behind-menu]="menu()" [attr.inert]="menu() ? '' : null">
+    <div class="wrap footer-main">
+      <a class="identity" href="#main"
+        ><span class="monogram" aria-hidden="true">ys<span>.</span></span
+        ><span>Youssef Saoud</span></a
+      >
+      <p>© 2026 Youssef Saoud</p>
+    </div>
+  </footer>
+  <a class="sticky-email btn primary" [class.is-visible]="stickyEmail() && !menu()" [href]="'mailto:' + email" [attr.inert]="menu() || !stickyEmail() ? '' : null">Email me</a>

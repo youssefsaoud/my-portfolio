@@ -1,0 +1,68 @@
+# Build output and caches
+/dist
+/tmp
+/out-tsc
+/bazel-out
+/.angular
+/coverage
+cloudflare-deploy.zip
+*.zip
+
+# Dependencies
+/node_modules
+
+# Logs
+*.log
+
+# Environment files
+.env
+.env.*
+
+# Local captures, previews, backups and scratch
+/captures/
+/design-previews/
+/archive/
+/scratch/
+/temp/
+*.bak
+*.tmp
+
+# Deployment working files (only the site config is tracked)
+/deployment/*
+!/deployment/site-config.json
+
+# One-off capture and preview scripts from the design phase
+/scripts/capture-*.mjs
+/scripts/encode-*.py
+/scripts/crop-cv-cycle.py
+/scripts/layout-smoke.mjs
+/scripts/record-flow-hover.mjs
+/scripts/reproduce-signature.mjs
+/scripts/resize-portrait-preview.mjs
+/scripts/package-cloudflare-dashboard.py
+
+# Local AI tooling and superseded design notes
+/.agents/
+/.taste-skill/
+/skills-lock.json
+/DESIGN.md
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

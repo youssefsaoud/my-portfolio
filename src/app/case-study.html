@@ -1,0 +1,208 @@
+<article class="case" [attr.aria-labelledby]="'case-title'">
+  <header class="case-hero">
+    <div class="wrap-text">
+      <p class="eyebrow">Case study · {{ study.kicker }}</p>
+      <h1 id="case-title">{{ study.name }}</h1>
+      <p class="case-problem">{{ study.problem }}</p>
+      <p class="case-role">{{ study.role }}</p>
+      <ul class="stack-chips" aria-label="Stack">
+        @for (chip of study.chips; track chip) {
+          <li>{{ chip }}</li>
+        }
+      </ul>
+      <div class="case-links" data-sticky-anchor>
+        @for (link of study.links; track link.href) {
+          <a class="more" [href]="link.href" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+        }
+      </div>
+    </div>
+    @if (heroImage; as image) {
+      <figure class="case-visual">
+        <div class="case-shot">
+          <picture>
+            <source
+              type="image/webp"
+              [attr.srcset]="'/assets/' + image.name + '-900.webp 900w, /assets/' + image.name + '-1800.webp 1800w, /assets/' + image.name + '-2760.webp 2760w'"
+              sizes="(max-width: 768px) calc(100vw - 40px), min(880px, calc(100vw - 96px))"
+            />
+            <img
+              [src]="'/assets/' + image.name + '-900.png'"
+              [attr.srcset]="'/assets/' + image.name + '-900.png 900w, /assets/' + image.name + '-1800.png 1800w, /assets/' + image.name + '-2760.png 2760w'"
+              sizes="(max-width: 768px) calc(100vw - 40px), min(880px, calc(100vw - 96px))"
+              [alt]="image.alt"
+              width="600"
+              height="345"
+              decoding="async"
+            />
+          </picture>
+        </div>
+      </figure>
+    }
+  </header>
+
+  <section class="section surface" aria-labelledby="summary-heading">
+    <div class="wrap-text" revealGroup>
+      <h2 id="summary-heading" class="section-title">At a glance</h2>
+      <dl class="summary">
+        <div><dt>Problem</dt><dd>{{ study.summary.problem }}</dd></div>
+        <div><dt>My role</dt><dd>{{ study.summary.role }}</dd></div>
+        <div><dt>Key decision</dt><dd>{{ study.summary.decision }}</dd></div>
+        <div><dt>Result</dt><dd>{{ study.summary.result }}</dd></div>
+        <div><dt>Stack</dt><dd>{{ study.summary.stack }}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="architecture-heading">
+    <div class="wrap" revealGroup>
+      <div class="case-head">
+        <p class="section-label">Architecture</p>
+        <h2 id="architecture-heading">{{ study.architecture.title }}</h2>
+        <p>{{ study.architecture.intro }}</p>
+      </div>
+      @if (study.architecture.requestTrace) {
+        <app-architecture-flow />
+      } @else {
+        <ol class="arch" aria-label="Components in order">
+          @for (node of study.architecture.nodes; track node.name; let i = $index) {
+            <li>
+              <span class="arch-step" aria-hidden="true">{{ i + 1 }}</span>
+              <h3>{{ node.name }}</h3>
+              <p>{{ node.detail }}</p>
+            </li>
+          }
+        </ol>
+        @if (study.architecture.note) {
+          <p class="arch-note">{{ study.architecture.note }}</p>
+        }
+      }
+    </div>
+  </section>
+
+  <section class="section surface" aria-labelledby="model-heading">
+    <div class="wrap" revealGroup>
+      <div class="case-head">
+        <p class="section-label">Data model</p>
+        <h2 id="model-heading">{{ study.dataModel.title }}</h2>
+        <p>{{ study.dataModel.intro }}</p>
+      </div>
+      <ul class="entities" [class.entities-few]="study.dataModel.entities.length < 4" aria-label="Main tables">
+        @for (entity of study.dataModel.entities; track entity.name) {
+          <li>
+            <h3>{{ entity.name }}</h3>
+            <ul>
+              @for (field of entity.fields; track field) {
+                <li>{{ field }}</li>
+              }
+            </ul>
+          </li>
+        }
+      </ul>
+      <ul class="relations" aria-label="Key relations">
+        @for (relation of study.dataModel.relations; track relation) {
+          <li>{{ relation }}</li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="hard-heading">
+    <div class="wrap-text" revealGroup>
+      <div class="case-head">
+        <p class="section-label">The hard part</p>
+        <h2 id="hard-heading">{{ study.hardPart.title }}</h2>
+      </div>
+      @for (paragraph of study.hardPart.problem; track paragraph) {
+        <p class="prose">{{ paragraph }}</p>
+      }
+      <figure class="code">
+        <figcaption>{{ study.hardPart.code.file }}</figcaption>
+        <pre tabindex="0" [attr.aria-label]="'Code excerpt from ' + study.hardPart.code.file"><code class="hljs" [innerHTML]="code"></code></pre>
+      </figure>
+      @for (paragraph of study.hardPart.solution; track paragraph) {
+        <p class="prose">{{ paragraph }}</p>
+      }
+    </div>
+  </section>
+
+  <section class="section surface" aria-labelledby="tradeoffs-heading">
+    <div class="wrap-text" revealGroup>
+      <div class="case-head">
+        <p class="section-label">Tradeoffs</p>
+        <h2 id="tradeoffs-heading">What I chose, and what I didn’t</h2>
+      </div>
+      <div class="tradeoffs">
+        @for (t of study.tradeoffs; track t.topic) {
+          <div class="tradeoff">
+            <h3>{{ t.topic }}</h3>
+            <dl>
+              <div><dt>Chose</dt><dd>{{ t.chose }}</dd></div>
+              <div><dt>Rejected</dt><dd>{{ t.rejected }}</dd></div>
+              <div><dt>Why</dt><dd>{{ t.why }}</dd></div>
+            </dl>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="delivery-heading">
+    <div class="wrap-text" revealGroup>
+      <div class="case-head">
+        <p class="section-label">Testing and delivery</p>
+        <h2 id="delivery-heading">How it’s checked and shipped</h2>
+      </div>
+      <div class="two-col">
+        <div>
+          <h3>Testing</h3>
+          <ul class="plain-list">
+            @for (item of study.testing; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+        <div>
+          <h3>Delivery</h3>
+          <ul class="plain-list">
+            @for (item of study.delivery; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface" aria-labelledby="next-heading">
+    <div class="wrap-text" revealGroup>
+      <div class="case-head">
+        <p class="section-label">What I’d do next</p>
+        <h2 id="next-heading">Honest next steps</h2>
+      </div>
+      <ol class="next-list">
+        @for (item of study.next; track item) {
+          <li>{{ item }}</li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section case-cta" aria-labelledby="case-cta-heading">
+    <div class="wrap-text" revealGroup>
+      <h2 id="case-cta-heading">Want to talk about this project?</h2>
+      <a class="btn primary" [href]="'mailto:' + email">Email me</a>
+      <p><a class="more" routerLink="/" fragment="work">Back to all work</a></p>
+    </div>
+  </section>
+
+  <nav class="wrap pager" aria-label="More case studies">
+    <a class="pager-prev" [routerLink]="'/work/' + previous.slug">
+      <span>Previous project</span>
+      <strong>{{ previous.name }}</strong>
+    </a>
+    <a class="pager-next" [routerLink]="'/work/' + next.slug">
+      <span>Next project</span>
+      <strong>{{ next.name }}</strong>
+    </a>
+  </nav>
+</article>

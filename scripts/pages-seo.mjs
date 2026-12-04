@@ -1,6 +1,6 @@
 import {JSDOM} from 'jsdom';
 export const pages=[
- {path:'/',file:'index.html',image:{src:'/assets/og-image-home.png',width:1200,height:627,alt:'Youssef Saoud, Java Full Stack Developer: Spring Boot, Angular'},title:'Youssef Saoud: Java Full Stack Developer | Spring Boot, Angular',description:'Java full stack developer working with Spring Boot, Angular and PostgreSQL. Projects and engineering notes by Youssef Saoud.'},
+ {path:'/',file:'index.html',image:{src:'/assets/og-image-home.png',width:2400,height:1254,alt:'Youssef Saoud, Java Full Stack Developer: Spring Boot, Angular'},title:'Youssef Saoud: Java Full Stack Developer | Spring Boot, Angular',description:'Java full stack developer working with Spring Boot, Angular and PostgreSQL. Projects and engineering notes by Youssef Saoud.'},
 // Case-study titles and descriptions: keep in step with src/app/case-study-seo.ts.
  {path:'/work/orqestra/',file:'work/orqestra/index.html',type:'article',title:'Orqestra case study: role-scoped B2B workflows | Youssef Saoud',description:'How Orqestra coordinates projects, vendors and quotations with Spring Boot, Angular and PostgreSQL, and how invitation acceptance stays safe under concurrent requests.'},
  {path:'/work/ecommerce-checkout/',file:'work/ecommerce-checkout/index.html',type:'article',title:'E-Commerce checkout case study: no overselling | Youssef Saoud',description:'A Spring Boot and PostgreSQL checkout that locks cart and product rows in a fixed order, so two buyers can never both buy the last unit.'},

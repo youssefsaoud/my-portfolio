@@ -1,4 +1,4 @@
-// Renders public/assets/og-image-home.png, the 2400×1254 Open Graph card (1200×627 at 2x) for the homepage.
+// Renders public/assets/og-image-home-v2.png, the 2400×1254 Open Graph card (1200×627 at 2x) for the homepage.
 // Usage: node scripts/render-og-image.mjs  (needs @playwright/test and a local Edge or Chromium)
 import { chromium } from '@playwright/test';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 
 const root = resolve(import.meta.dirname, '..');
 const font = pathToFileURL(join(root, 'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')).href;
-const out = join(root, 'public/assets/og-image-home.png');
+const out = join(root, 'public/assets/og-image-home-v2.png');
 // Laid out at 1200×627 CSS pixels and captured at 2x: 2400×1254.
 const W = 1200, H = 627, SCALE = 2;
 
